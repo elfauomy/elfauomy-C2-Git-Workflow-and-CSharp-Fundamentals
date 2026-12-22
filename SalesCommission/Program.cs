@@ -75,6 +75,11 @@ if (isValid)
     Console.WriteLine($"Returned Products  : {returnedProducts:N2} EGP");
     Console.WriteLine($"Net Sales          : {netSales:N2} EGP");
     Console.WriteLine($"Target Achievement : {targetAchievement:N2}%");
+    Console.WriteLine($"Return Rate          : {returnRate:N2}%");
+    Console.WriteLine($"Commission Rate      : {commissionRate:N2}%");
+    Console.WriteLine($"Original Commission  : {originalCommission:N2} EGP");
+    Console.WriteLine($"Commission Deduction : {commissionDeduction:N2} EGP");
+    Console.WriteLine($"Final Commission     : {finalCommission:N2} EGP");
 }
 else
 {
