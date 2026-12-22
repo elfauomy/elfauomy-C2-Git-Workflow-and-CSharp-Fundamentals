@@ -80,11 +80,6 @@ if (isValid)
     Console.WriteLine($"Original Commission  : {originalCommission:N2} EGP");
     Console.WriteLine($"Commission Deduction : {commissionDeduction:N2} EGP");
     Console.WriteLine($"Final Commission     : {finalCommission:N2} EGP");
-
-    decimal performanceBonus =
-        targetAchievement >= 150m && returnRate <= 5m
-            ? 2000m
-            : 0m;
 }
 else
 {
