@@ -1,2 +1,0 @@
-Checkpoint for Task 10
-Commit recovered after reset
