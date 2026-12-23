@@ -1,21 +1,21 @@
 # Manual Test Cases
 
-For each valid case, set `basicSalary`, `grossSales`, `returnedProducts`, and `monthlyTarget` at the top of `SalesCommission/Program.cs`, run the program, and compare the calculated values. Amounts are in EGP.
+For each case, replace the five sample values at the top of `SalesCommission/Program.cs`, run `dotnet run --project SalesCommission/SalesCommission.csproj`, and compare the report with the expected results. Amounts are in EGP. Performance status uses these bands: Outstanding at 150% or more, Target Achieved from 100% to below 150%, Below Target from 75% to below 100%, and Needs Improvement below 75%.
 
 ## Valid cases (10)
 
 | ID | Salary | Gross sales | Returns | Target | Expected result |
 | --- | ---: | ---: | ---: | ---: | --- |
-| V01 | 8,000 | 210,000 | 6,000 | 120,000 | Net 204,000; achievement 170%; rate 8%; commission 16,320; bonus 2,000; total 26,320 |
-| V02 | 5,000 | 40,000 | 0 | 100,000 | Achievement 40%; rate 0%; commission 0; bonus 0; total 5,000 |
-| V03 | 5,000 | 75,000 | 0 | 100,000 | Achievement 75%; rate 2%; commission 1,500; bonus 0; total 6,500 |
-| V04 | 5,000 | 100,000 | 0 | 100,000 | Achievement 100%; rate 5%; commission 5,000; bonus 0; total 10,000 |
-| V05 | 5,000 | 120,000 | 0 | 100,000 | Achievement 120%; rate 5%; commission 6,000; bonus 0; total 11,000 |
-| V06 | 5,000 | 150,000 | 0 | 100,000 | Achievement 150%; rate 8%; commission 12,000; bonus 2,000; total 19,000 |
-| V07 | 8,000 | 100,000 | 15,000 | 80,000 | Return rate 15%; commission 4,250; deduction 2,125; final commission 2,125; total 10,125 |
-| V08 | 8,000 | 100,000 | 10,000 | 80,000 | Return rate 10%; no deduction; commission 4,500; total 12,500 |
-| V09 | 8,000 | 0 | 0 | 100,000 | No division by zero; achievement 0%; return rate 0%; commission and bonus 0; total 8,000 |
-| V10 | 5,000 | 50,000 | 50,000 | 100,000 | Net sales 0; return rate 100%; commission and bonus 0; total 5,000 |
+| V01 | 8,000 | 210,000 | 6,000 | 120,000 | Net 204,000; achievement 170%; Outstanding; rate 8%; commission 16,320; bonus 2,000; total 26,320 |
+| V02 | 5,000 | 40,000 | 0 | 100,000 | Achievement 40%; Needs Improvement; rate 0%; commission 0; bonus 0; total 5,000 |
+| V03 | 5,000 | 50,000 | 0 | 100,000 | Achievement 50%; Needs Improvement; rate 2%; commission 1,000; bonus 0; total 6,000 |
+| V04 | 5,000 | 75,000 | 0 | 100,000 | Achievement 75%; Below Target; rate 2%; commission 1,500; bonus 0; total 6,500 |
+| V05 | 5,000 | 100,000 | 0 | 100,000 | Achievement 100%; Target Achieved; rate 5%; commission 5,000; bonus 0; total 10,000 |
+| V06 | 5,000 | 149,990 | 0 | 100,000 | Achievement 149.99%; Target Achieved; rate 5%; commission 7,499.50; bonus 0; total 12,499.50 |
+| V07 | 5,000 | 150,000 | 7,500 | 95,000 | Achievement 150%; return rate 5%; Outstanding; rate 8%; commission 11,400; bonus 2,000; total 18,400 |
+| V08 | 8,000 | 100,000 | 10,000 | 80,000 | Return rate 10%; achievement 112.50%; no deduction; commission 4,500; bonus 0; total 12,500 |
+| V09 | 8,000 | 100,000 | 10,010 | 80,000 | Return rate 10.01%; deduction 2,249.75; final commission 2,249.75; bonus 0; total 10,249.75 |
+| V10 | 8,000 | 0 | 0 | 100,000 | No division by zero; achievement 0%; return rate 0%; Needs Improvement; commission and bonus 0; total 8,000 |
 
 ## Invalid cases (6)
 

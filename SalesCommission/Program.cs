@@ -72,27 +72,43 @@ if (isValid)
         ? 2000m
         : 0m;
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
+    string performanceStatus = targetAchievement switch
+    {
+        >= 150m => "Outstanding",
+        >= 100m => "Target Achieved",
+        >= 75m => "Below Target",
+        _ => "Needs Improvement"
+    };
 
     // ========== REPORT ==========
-    Console.WriteLine("========================================");
-    Console.WriteLine("    MONTHLY SALES COMPENSATION REPORT");
-    Console.WriteLine("========================================");
-    Console.WriteLine($"Employee Name : {employeeName}");
-    Console.WriteLine($"Basic Salary  : {basicSalary:N2} EGP");
-    Console.WriteLine($"Gross Sales        : {grossSales:N2} EGP");
-    Console.WriteLine($"Returned Products  : {returnedProducts:N2} EGP");
-    Console.WriteLine($"Net Sales          : {netSales:N2} EGP");
-    Console.WriteLine($"Target Achievement : {targetAchievement:N2}%");
-    Console.WriteLine($"Performance Status : {(targetAchievement >= 100m ? "Target achieved" : "Target not achieved")}");
-    Console.WriteLine($"Return Rate        : {returnRate:N2}%");
-    Console.WriteLine($"Commission Rate      : {commissionRate:N2}%");
-    Console.WriteLine($"Original Commission  : {originalCommission:N2} EGP");
-    Console.WriteLine($"Commission Deduction : {commissionDeduction:N2} EGP");
-    Console.WriteLine($"Final Commission     : {finalCommission:N2} EGP");
-    Console.WriteLine($"Performance Bonus  : {performanceBonus:N2} EGP");
-    Console.WriteLine($"Final Compensation : {finalCompensation:N2} EGP");
+    Console.WriteLine(new string('=', 60));
+    Console.WriteLine("           MONTHLY SALES COMPENSATION REPORT");
+    Console.WriteLine(new string('=', 60));
+    PrintText("Employee Name", employeeName);
+    PrintMoney("Basic Salary", basicSalary);
+    Console.WriteLine(new string('-', 60));
+    PrintMoney("Monthly Target", monthlyTarget);
+    PrintMoney("Gross Sales", grossSales);
+    PrintMoney("Returned Products", returnedProducts);
+    PrintMoney("Net Sales", netSales);
+    PrintPercent("Target Achievement", targetAchievement);
+    PrintText("Performance Status", performanceStatus);
+    Console.WriteLine(new string('-', 60));
+    PrintPercent("Return Rate", returnRate);
+    PrintPercent("Commission Rate", commissionRate);
+    PrintMoney("Original Commission", originalCommission);
+    PrintMoney("Commission Deduction", commissionDeduction);
+    PrintMoney("Final Commission", finalCommission);
+    PrintMoney("Performance Bonus", performanceBonus);
+    Console.WriteLine(new string('-', 60));
+    PrintMoney("Final Compensation", finalCompensation);
+    Console.WriteLine(new string('=', 60));
 }
 else
 {
     Console.WriteLine(errorMessage);
 }
+
+void PrintText(string label, string value) => Console.WriteLine($"{label,-24}: {value}");
+void PrintMoney(string label, decimal value) => Console.WriteLine($"{label,-24}: {value,15:N2} EGP");
+void PrintPercent(string label, decimal value) => Console.WriteLine($"{label,-24}: {value,15:N2}%");
