@@ -68,16 +68,15 @@ if (isValid)
         : 0m;
     decimal finalCommission = originalCommission - commissionDeduction;
     decimal performanceBonus =
-        targetAchievement >= 150m && returnRate <= 5m
-            ? 3000m
-            : 0m;
+    targetAchievement >= 150m && returnRate <= 5m
+        ? 2000m
+        : 0m;
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
-
     string performanceStatus = targetAchievement switch
     {
         >= 150m => "Outstanding",
         >= 100m => "Target Achieved",
-        >= 50m => "Below Target",
+        >= 75m => "Below Target",
         _ => "Needs Improvement"
     };
 
@@ -96,7 +95,7 @@ if (isValid)
     PrintText("Performance Status", performanceStatus);
     Console.WriteLine(new string('-', 60));
     PrintPercent("Return Rate", returnRate);
-    Console.WriteLine($"{"Commission Rate",-24}: {commissionRate,15}%");
+    PrintPercent("Commission Rate", commissionRate);
     PrintMoney("Original Commission", originalCommission);
     PrintMoney("Commission Deduction", commissionDeduction);
     PrintMoney("Final Commission", finalCommission);
@@ -110,6 +109,6 @@ else
     Console.WriteLine(errorMessage);
 }
 
-void PrintText(string label, string value) => Console.WriteLine($"{label,-24}: {value,15}");
+void PrintText(string label, string value) => Console.WriteLine($"{label,-24}: {value}");
 void PrintMoney(string label, decimal value) => Console.WriteLine($"{label,-24}: {value,15:N2} EGP");
 void PrintPercent(string label, decimal value) => Console.WriteLine($"{label,-24}: {value,15:N2}%");
