@@ -1,2 +1,7 @@
-# elfauomy-C2-Git-Workflow-and-CSharp-Fundamentals
-Assignment repo for assignment/1-16 ([C2] Git Workflow and CSharp Fundamentals)
+# Sales Commission
+
+Console application for calculating retail sales commissions, return penalties, performance bonuses, and monthly compensation reports.
+
+## How to Run
+
+dotnet run --project SalesCommission/SalesCommission.csproj
